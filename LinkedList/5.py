@@ -1,0 +1,58 @@
+class Node:
+    def __init__(self,value):
+        self.value = value
+        self.next = None
+
+
+class LinkedList:
+    def __init__(self,value):
+        new_node = Node(value)
+        self.head = new_node
+        self.tail = new_node
+        self.length = 1
+
+    def append (self,value):
+        new_node = Node(value)
+        if self.length == 0:
+            self.head = new_node
+            self.tail = new_node
+        self.tail.next = new_node
+        self.tail = new_node
+        self.length += 1
+ 
+def find_kth_from_end(self,value):
+        slow = self.head
+        fast = self.head
+
+        for i in range(value):
+            fast = fast.next
+            if fast is None:
+                return None
+        while fast is not None:
+            fast = fast.next
+            slow = slow.next
+        return slow
+
+
+
+my_linked_list = LinkedList(1)
+my_linked_list.append(2)
+my_linked_list.append(3)
+my_linked_list.append(4)
+my_linked_list.append(5)
+
+
+k = 2
+result = find_kth_from_end(my_linked_list, k)
+
+print(result.value)  # Output: 4
+
+
+
+"""
+    EXPECTED OUTPUT:
+    ----------------
+    4
+    
+"""
+
